@@ -2053,9 +2053,15 @@ input:focus-visible,
 
 
 
-/* ===== Cream + blue light theme refresh ===== */
+/* ===== Cream + blue theme with one shared animated hero ===== */
+:root {
+  --bg:#0a0a0b; --text:#f5f7fa; --blue:#3b82f6; --glow:rgba(59,130,246,.3);
+  --g1:#0a0a0b; --g2:#0d1a33; --g3:#0a0a0b; --g4:#0b1427;
+}
 :root[data-theme="light"] {
-  color-scheme: light;
+  color-scheme:light;
+  --bg:#fbf7ef; --text:#14110d; --blue:#2563eb; --glow:rgba(37,99,235,.25);
+  --g1:#fbf7ef; --g2:#eaf1ff; --g3:#fdf0e1; --g4:#e6eeff;
   --bg-1:#fbf7ef; --bg-2:#f4ede0; --bg-3:#fffdf8; --bg-4:#fbf7ef;
   --bg-primary:#fbf7ef; --bg-secondary:#f4ede0; --bg-card:#fffdf8;
   --text-primary:#14110d; --text-secondary:#3f392f; --text-muted:#6b6458;
@@ -2064,20 +2070,24 @@ input:focus-visible,
   --border-color:#e8dfce; --border-soft:#e8dfce; --border-hover:rgba(37,99,235,.42);
   --surface:rgba(255,253,248,.82); --surface-strong:#fffdf8;
 }
-:root[data-theme="light"] body { background:#fbf7ef !important; color:#14110d !important; }
-:root[data-theme="light"] .hero {
-  isolation:isolate;
-  background:linear-gradient(120deg,#fbf7ef,#eaf1ff,#fdf0e1,#e6eeff,#fbf7ef);
+:root[data-theme="light"] body { background:var(--bg) !important; color:var(--text) !important; }
+.hero {
+  position:relative;
+  background:linear-gradient(120deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));
   background-size:300% 300%;
-  animation:lytuneCreamBlueShift 18s ease-in-out infinite;
+  animation:bgShift 18s ease-in-out infinite;
 }
-:root[data-theme="light"] .hero::before {
+@keyframes bgShift {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+.hero::before {
   content:""; position:absolute; width:520px; height:520px; right:-120px; top:40px;
-  border-radius:50%; background:radial-gradient(circle,rgba(37,99,235,.22),transparent 65%);
+  border-radius:50%; background:radial-gradient(circle,var(--glow),transparent 65%);
   filter:blur(30px); z-index:0; pointer-events:none;
 }
-:root[data-theme="light"] .hero-content,
-:root[data-theme="light"] .hero-visual { position:relative; z-index:1; }
+.hero > * { position:relative; z-index:1; }
 :root[data-theme="light"] .hero h1 {
   background:linear-gradient(90deg,#14110d,#2563eb,#3b82f6) !important;
   -webkit-background-clip:text !important; background-clip:text !important;
@@ -2109,14 +2119,4 @@ input:focus-visible,
 :root[data-theme="light"] .search-box:hover {
   border-color:rgba(37,99,235,.4); box-shadow:0 6px 20px rgba(37,99,235,.12);
 }
-@keyframes lytuneCreamBlueShift {
-  0%,100% { background-position:0% 50%; }
-  50% { background-position:100% 50%; }
-}
-:root:not([data-theme="light"]) .hero {
-  background:linear-gradient(120deg,#0a0a0b,#0d1a33,#0a0a0b,#0b1427,#0a0a0b);
-  background-size:300% 300%;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root[data-theme="light"] .hero { animation:none; }
-}
+@media (prefers-reduced-motion:reduce) { .hero { animation:none; } }
