@@ -433,57 +433,15 @@
       :root[data-theme="light"] .app-shell .feature-tile {
         background:#fffdf8 !important; color:#14110d !important; border-color:#e8dfce !important;
       }
-      :root[data-theme="light"] .hero {
-        isolation:isolate;
-        background:linear-gradient(120deg,#fbf7ef,#eaf1ff,#fdf0e1,#e6eeff,#fbf7ef);
-        background-size:300% 300%; animation:lytuneCreamBlueShift 18s ease-in-out infinite;
+      /* Shared hero animation: only theme color variables change. */
+      :root {
+        --bg:#0a0a0b; --text:#f5f7fa; --blue:#3b82f6; --glow:rgba(59,130,246,.3);
+        --g1:#0a0a0b; --g2:#0d1a33; --g3:#0a0a0b; --g4:#0b1427;
       }
-      :root[data-theme="light"] .hero::before {
-        content:""; position:absolute; width:520px; height:520px; right:-120px; top:40px;
-        border-radius:50%; background:radial-gradient(circle,rgba(37,99,235,.22),transparent 65%);
-        filter:blur(30px); z-index:0; pointer-events:none;
+      :root[data-theme="light"] {
+        --bg:#fbf7ef; --text:#14110d; --blue:#2563eb; --glow:rgba(37,99,235,.25);
+        --g1:#fbf7ef; --g2:#eaf1ff; --g3:#fdf0e1; --g4:#e6eeff;
       }
-      :root[data-theme="light"] .hero-content,
-      :root[data-theme="light"] .hero-visual { position:relative; z-index:1; }
-      :root[data-theme="light"] .hero h1 {
-        background:linear-gradient(90deg,#14110d,#2563eb,#3b82f6) !important;
-        -webkit-background-clip:text !important; background-clip:text !important;
-        -webkit-text-fill-color:transparent !important;
-      }
-      :root[data-theme="light"] .main-btn,
-      :root[data-theme="light"] .search-btn,
-      :root[data-theme="light"] .submit-btn,
-      :root[data-theme="light"] .ps-btn,
-      :root[data-theme="light"] .future-btn,
-      :root[data-theme="light"] .primary-btn,
-      :root[data-theme="light"] .button-primary {
-        background:#2563eb !important; color:#fff !important; border-color:#2563eb !important;
-        box-shadow:0 6px 20px rgba(37,99,235,.22);
-      }
-      :root[data-theme="light"] .main-btn:hover,
-      :root[data-theme="light"] .search-btn:hover,
-      :root[data-theme="light"] .submit-btn:hover,
-      :root[data-theme="light"] .ps-btn:hover,
-      :root[data-theme="light"] .future-btn:hover,
-      :root[data-theme="light"] .primary-btn:hover,
-      :root[data-theme="light"] .button-primary:hover {
-        background:#1d4ed8 !important; border-color:#1d4ed8 !important;
-      }
-      :root[data-theme="light"] .ghost-btn {
-        background:rgba(255,253,248,.78); color:#14110d; border-color:#e8dfce;
-      }
-      @keyframes lytuneCreamBlueShift {
-        0%,100% { background-position:0% 50%; }
-        50% { background-position:100% 50%; }
-      }
-      :root:not([data-theme="light"]) .hero {
-        background:linear-gradient(120deg,#0a0a0b,#0d1a33,#0a0a0b,#0b1427,#0a0a0b);
-        background-size:300% 300%;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        :root[data-theme="light"] .hero { animation:none; }
-      }
-
     `;
     (document.head || root).appendChild(style);
   }
