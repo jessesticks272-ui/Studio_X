@@ -395,6 +395,95 @@
         background:#111111 !important; color:#ffffff !important;
       }
       .lytune-theme-fallback-toggle:focus-visible { outline-color:#111111 !important; }
+
+      /* Cream + blue light theme. Dark theme tokens stay intact. */
+      :root[data-theme="light"] {
+        color-scheme:light;
+        --bg-1:#fbf7ef; --bg-2:#f4ede0; --bg-3:#fffdf8; --bg-4:#fbf7ef;
+        --bg-primary:#fbf7ef; --bg-secondary:#f4ede0; --bg-card:#fffdf8;
+        --text-primary:#14110d; --text-secondary:#3f392f; --text-muted:#6b6458;
+        --accent-1:#2563eb; --accent-2:#1d4ed8; --accent-3:#2563eb;
+        --gradient-main:linear-gradient(90deg,#2563eb,#3b82f6);
+        --border-color:#e8dfce; --border-soft:#e8dfce; --border-hover:rgba(37,99,235,.42);
+        --surface:rgba(255,253,248,.82); --surface-strong:#fffdf8;
+        --bg:#fbf7ef; --panel:#fffdf8; --panel2:#f4ede0;
+        --text:#14110d; --muted:#6b6458; --line:#e8dfce;
+        --ps-bg:#fbf7ef; --ps-panel:#fffdf8; --ps-text:#14110d;
+        --ps-muted:#6b6458; --ps-line:#e8dfce;
+      }
+      :root[data-theme="light"] body {
+        background:#fbf7ef !important; background-image:none !important; color:#14110d !important;
+      }
+      :root[data-theme="light"] .panel,
+      :root[data-theme="light"] .card,
+      :root[data-theme="light"] .feature-card,
+      :root[data-theme="light"] .stat-card,
+      :root[data-theme="light"] .dashboard-card,
+      :root[data-theme="light"] .form-card,
+      :root[data-theme="light"] .creator-card,
+      :root[data-theme="light"] .beat-card,
+      :root[data-theme="light"] .market-card,
+      :root[data-theme="light"] .profile-card,
+      :root[data-theme="light"] .content-card,
+      :root[data-theme="light"] .drop-zone,
+      :root[data-theme="light"] .catalog-row,
+      :root[data-theme="light"] .release-row,
+      :root[data-theme="light"] .app-shell .studio-card,
+      :root[data-theme="light"] .app-shell .sound-card,
+      :root[data-theme="light"] .app-shell .feature-tile {
+        background:#fffdf8 !important; color:#14110d !important; border-color:#e8dfce !important;
+      }
+      :root[data-theme="light"] .hero {
+        isolation:isolate;
+        background:linear-gradient(120deg,#fbf7ef,#eaf1ff,#fdf0e1,#e6eeff,#fbf7ef);
+        background-size:300% 300%; animation:lytuneCreamBlueShift 18s ease-in-out infinite;
+      }
+      :root[data-theme="light"] .hero::before {
+        content:""; position:absolute; width:520px; height:520px; right:-120px; top:40px;
+        border-radius:50%; background:radial-gradient(circle,rgba(37,99,235,.22),transparent 65%);
+        filter:blur(30px); z-index:0; pointer-events:none;
+      }
+      :root[data-theme="light"] .hero-content,
+      :root[data-theme="light"] .hero-visual { position:relative; z-index:1; }
+      :root[data-theme="light"] .hero h1 {
+        background:linear-gradient(90deg,#14110d,#2563eb,#3b82f6) !important;
+        -webkit-background-clip:text !important; background-clip:text !important;
+        -webkit-text-fill-color:transparent !important;
+      }
+      :root[data-theme="light"] .main-btn,
+      :root[data-theme="light"] .search-btn,
+      :root[data-theme="light"] .submit-btn,
+      :root[data-theme="light"] .ps-btn,
+      :root[data-theme="light"] .future-btn,
+      :root[data-theme="light"] .primary-btn,
+      :root[data-theme="light"] .button-primary {
+        background:#2563eb !important; color:#fff !important; border-color:#2563eb !important;
+        box-shadow:0 6px 20px rgba(37,99,235,.22);
+      }
+      :root[data-theme="light"] .main-btn:hover,
+      :root[data-theme="light"] .search-btn:hover,
+      :root[data-theme="light"] .submit-btn:hover,
+      :root[data-theme="light"] .ps-btn:hover,
+      :root[data-theme="light"] .future-btn:hover,
+      :root[data-theme="light"] .primary-btn:hover,
+      :root[data-theme="light"] .button-primary:hover {
+        background:#1d4ed8 !important; border-color:#1d4ed8 !important;
+      }
+      :root[data-theme="light"] .ghost-btn {
+        background:rgba(255,253,248,.78); color:#14110d; border-color:#e8dfce;
+      }
+      @keyframes lytuneCreamBlueShift {
+        0%,100% { background-position:0% 50%; }
+        50% { background-position:100% 50%; }
+      }
+      :root:not([data-theme="light"]) .hero {
+        background:linear-gradient(120deg,#0a0a0b,#0d1a33,#0a0a0b,#0b1427,#0a0a0b);
+        background-size:300% 300%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root[data-theme="light"] .hero { animation:none; }
+      }
+
     `;
     (document.head || root).appendChild(style);
   }
