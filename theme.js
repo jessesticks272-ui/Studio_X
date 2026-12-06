@@ -36,7 +36,7 @@
     else root.removeAttribute("data-theme");
     root.style.colorScheme = next;
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute("content", next === "light" ? "#f4f7ff" : "#090b12");
+    if (themeColor) themeColor.setAttribute("content", next === "light" ? "#ffffff" : "#050505");
     updateToggleIcon(next);
     window.dispatchEvent(new CustomEvent("lytune:themechange", { detail: { theme: next } }));
   }
@@ -297,6 +297,104 @@
           animation-iteration-count:1 !important; transition-duration:.01ms !important;
         }
       }
+
+      /* LyTune monochrome refresh: clean white surfaces and ink-black contrast. */
+      :root {
+        --accent-1:#111111; --accent-2:#555555; --accent-3:#888888;
+        --gradient-main:linear-gradient(90deg,#111111,#555555,#888888);
+        --border-hover:rgba(0,0,0,.28);
+      }
+      :root:not([data-theme="light"]) {
+        --bg-1:#050505; --bg-2:#111111; --bg-3:#080808; --bg-4:#000000;
+        --bg-primary:#050505; --bg-secondary:#111111; --bg-card:#151515;
+        --text-primary:#ffffff; --text-secondary:#d0d0d0; --text-muted:#929292;
+        --border-color:rgba(255,255,255,.12); --line:rgba(255,255,255,.12);
+        --panel:#111111; --panel2:#191919; --bg:#050505; --text:#ffffff; --muted:#a0a0a0;
+      }
+      :root[data-theme="light"] {
+        color-scheme:light;
+        --bg-1:#ffffff; --bg-2:#f5f5f5; --bg-3:#eeeeee; --bg-4:#ffffff;
+        --bg-primary:#ffffff; --bg-secondary:#f5f5f5; --bg-card:#ffffff;
+        --text-primary:#111111; --text-secondary:#444444; --text-muted:#707070;
+        --border-color:rgba(0,0,0,.12); --line:rgba(0,0,0,.12);
+        --panel:#ffffff; --panel2:#f3f3f3; --bg:#ffffff; --text:#111111; --muted:#666666;
+        --surface:rgba(0,0,0,.035); --surface-strong:rgba(0,0,0,.07);
+        --border-soft:rgba(0,0,0,.10); --border-hover:rgba(0,0,0,.28);
+      }
+      :root[data-theme="light"] body,
+      :root:not([data-theme="light"]) body {
+        background:var(--bg-primary) !important;
+        background-image:none !important;
+        color:var(--text-primary) !important;
+        animation:none !important;
+      }
+      :root[data-theme="light"] body::before,
+      :root[data-theme="light"] body::after,
+      :root:not([data-theme="light"]) body::before,
+      :root:not([data-theme="light"]) body::after { background:none !important; }
+      :root[data-theme="light"] .panel,
+      :root[data-theme="light"] .card,
+      :root[data-theme="light"] .feature-card,
+      :root[data-theme="light"] .stat-card,
+      :root[data-theme="light"] .dashboard-card,
+      :root[data-theme="light"] .form-card,
+      :root[data-theme="light"] .creator-card,
+      :root[data-theme="light"] .beat-card,
+      :root[data-theme="light"] .market-card,
+      :root[data-theme="light"] .profile-card,
+      :root[data-theme="light"] .content-card,
+      :root[data-theme="light"] .drop-zone,
+      :root[data-theme="light"] .catalog-row,
+      :root[data-theme="light"] .release-row,
+      :root[data-theme="light"] .message-panel,
+      :root[data-theme="light"] .message-list,
+      :root[data-theme="light"] .faq-item,
+      :root[data-theme="light"] .audience-card,
+      :root[data-theme="light"] .app-shell .studio-card,
+      :root[data-theme="light"] .app-shell .sound-card,
+      :root[data-theme="light"] .app-shell .feature-tile {
+        background:#ffffff !important; color:#111111 !important;
+        border-color:rgba(0,0,0,.12) !important;
+      }
+      :root[data-theme="light"] a:not(.main-btn):not(.ghost-btn):not(.search-btn):not(.submit-btn):not(.ps-btn):not(.future-btn):not(.filter-chip) {
+        color:#222222;
+      }
+      :root[data-theme="light"] .main-btn,
+      :root[data-theme="light"] .search-btn,
+      :root[data-theme="light"] .submit-btn,
+      :root[data-theme="light"] .ps-btn,
+      :root[data-theme="light"] .future-btn,
+      :root[data-theme="light"] .primary-btn,
+      :root[data-theme="light"] .button-primary {
+        background:#111111 !important; color:#ffffff !important; border-color:#111111 !important;
+      }
+      :root[data-theme="light"] .theme-toggle,
+      :root[data-theme="light"] .icon-button,
+      :root[data-theme="light"] .hamburger-btn {
+        color:#111111 !important; border-color:rgba(0,0,0,.2) !important;
+      }
+      :root:not([data-theme="light"]) .panel,
+      :root:not([data-theme="light"]) .card,
+      :root:not([data-theme="light"]) .feature-card,
+      :root:not([data-theme="light"]) .stat-card,
+      :root:not([data-theme="light"]) .dashboard-card,
+      :root:not([data-theme="light"]) .form-card,
+      :root:not([data-theme="light"]) .creator-card,
+      :root:not([data-theme="light"]) .beat-card,
+      :root:not([data-theme="light"]) .market-card,
+      :root:not([data-theme="light"]) .profile-card,
+      :root:not([data-theme="light"]) .content-card,
+      :root:not([data-theme="light"]) .drop-zone,
+      :root:not([data-theme="light"]) .catalog-row,
+      :root:not([data-theme="light"]) .release-row {
+        background:#151515 !important; color:#ffffff !important;
+        border-color:rgba(255,255,255,.12) !important;
+      }
+      .lytune-theme-fallback-toggle {
+        border-color:rgba(0,0,0,.24) !important;
+        background:#111111 !important; color:#ffffff !important;
+      }
+      .lytune-theme-fallback-toggle:focus-visible { outline-color:#111111 !important; }
     `;
     (document.head || root).appendChild(style);
   }
@@ -305,7 +403,7 @@
   // before their saved light theme becomes visible.
   installThemeCompatibilityStyles();
   const stored = safeRead();
-  applyTheme(stored === "light" || stored === "dark" ? stored : (systemPrefersLight() ? "light" : "dark"));
+  applyTheme(stored === "light" || stored === "dark" ? stored : "light");
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize, { once: true });
   } else {
