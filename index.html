@@ -266,7 +266,7 @@
         </svg>
       </div>
        <h3>Upload Beats</h3>
-      <p>Share your sound with the world in seconds.</p>
+      <p>Add your work to your creator space and make it ready for listeners to explore.</p>
     </div>
 
     <div class="feature-card">
@@ -277,8 +277,8 @@
           <path d="M9 12l2 2 4-4"></path>
         </svg>
       </div>
-      <h3>Sell Instantly</h3>
-      <p>Turn your creativity into real income.</p>
+      <h3>Prepare Your Releases</h3>
+      <p>Organise your beat details and get your creator profile ready to share.</p>
     </div>
 
       <div class="feature-card">
@@ -639,12 +639,12 @@
    so this shows what the platform covers and why to join, rather
    than fabricated "someone just bought a beat" notifications. */
 const tickerMessages = [
-  '🎧 Afrobeat producers — applications open',
-  '🎹 Amapiano log-drum specialists wanted',
-  '🥁 Trap & Street Vibes producers — apply now',
-  '🚀 Founding-producer rates end at launch',
-  '🌍 Built for African sound, from day one',
-  '🤝 Direct connections with artists searching for beats',
+  '🎧 Explore Afrobeat sounds',
+  '🎹 Discover Amapiano rhythms',
+  '🥁 Find Trap and Street Vibes',
+  '🌍 Discover music creators across the community',
+  '🎛️ Build and share your creator profile',
+  '🤝 Find your next creative connection',
 ];
 
 function generateTickerItems() {
@@ -658,49 +658,7 @@ function initTicker() {
   track.innerHTML = generateTickerItems();
 }
 
-/* ===== EARNINGS CALCULATOR ===== */
-function initCalculator() {
-  const beatsSlider = document.getElementById('beatsSlider');
-  const priceSlider = document.getElementById('priceSlider');
-  const exclusiveSlider = document.getElementById('exclusiveSlider');
-  const beatsValue = document.getElementById('beatsValue');
-  const priceValue = document.getElementById('priceValue');
-  const exclusiveValue = document.getElementById('exclusiveValue');
-  const calcMonthly = document.getElementById('calcMonthly');
-  const calcYearly = document.getElementById('calcYearly');
-  const calcBarFill = document.getElementById('calcBarFill');
-
-  if (!beatsSlider) return;
-
-  function updateCalc() {
-    const beats = parseInt(beatsSlider.value);
-    const price = parseInt(priceSlider.value);
-    const exclusives = parseInt(exclusiveSlider.value);
-    
-    beatsValue.textContent = beats;
-    priceValue.textContent = `$${price}`;
-    exclusiveValue.textContent = exclusives;
-
-    const monthly = (beats * price) + (exclusives * price * 3);
-    const yearly = monthly * 12;
-    const maxPotential = 200 * 500 + 20 * 500 * 3; /* 200*500 + 20*1500 = 130k */
-    const pct = Math.min((monthly / maxPotential) * 100, 100);
-
-    calcMonthly.textContent = `$${monthly.toLocaleString()}`;
-    calcYearly.textContent = `$${yearly.toLocaleString()}`;
-    calcBarFill.style.width = pct + '%';
-  }
-
-  beatsSlider.addEventListener('input', updateCalc);
-  priceSlider.addEventListener('input', updateCalc);
-  exclusiveSlider.addEventListener('input', updateCalc);
-  updateCalc();
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  initTicker();
-  initCalculator();
-});
+document.addEventListener('DOMContentLoaded', initTicker);
 </script>
 
 <script>
