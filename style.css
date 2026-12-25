@@ -2112,3 +2112,52 @@ body::after {
     background-position: 50% 50%;
   }
 }
+
+
+/* ===== PUBLIC HOMEPAGE CONTENT SECTIONS ===== */
+.home-section-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; }
+.home-section-heading h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.12; margin: 12px 0; }
+.home-section-heading p { color: var(--text-secondary); max-width: 650px; margin: 0 auto; }
+.home-pathways, .home-how, .home-discover, .home-licensing, .home-help {
+  max-width: 1280px; margin: 0 auto; padding: 76px 32px;
+}
+.home-path-grid, .home-how-grid, .home-discover-grid, .home-license-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+}
+.home-path-card, .home-how-step, .home-discover-card, .home-license-card {
+  min-width: 0; padding: 28px; border: 1px solid var(--border-color);
+  border-radius: var(--radius); background: var(--bg-card);
+}
+.home-path-card { text-align: center; }
+.home-path-icon { display: block; font-size: 2rem; margin-bottom: 12px; }
+.home-path-card h3, .home-how-step h3, .home-discover-card h3, .home-license-card h3 { margin: 8px 0; }
+.home-path-card p, .home-how-step p, .home-discover-card p, .home-license-card p {
+  color: var(--text-secondary); margin: 0 0 18px;
+}
+.home-how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-step-number { color: var(--accent-1); font-weight: 800; letter-spacing: .12em; }
+.home-how-step a, .home-discover-card b { color: var(--accent-1); font-weight: 700; text-decoration: none; }
+.home-discover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-discover-card { display: block; color: var(--text-primary); text-decoration: none; transition: transform .2s, border-color .2s; }
+.home-discover-card:hover { transform: translateY(-4px); border-color: var(--accent-1); }
+.home-discover-card > span { font-size: 1.8rem; }
+.home-discover-card b { display: inline-block; margin-top: 4px; }
+.home-license-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-license-note { max-width: 780px; margin: 24px auto; text-align: center; color: var(--text-secondary); }
+.home-licensing > .future-btn { display: table; margin: 0 auto; }
+.home-help-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.home-help-links a {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 20px;
+  border: 1px solid var(--border-color); border-radius: 14px;
+  background: var(--bg-card); color: var(--text-primary); text-decoration: none;
+}
+.home-help-links a span { color: var(--text-secondary); font-size: .9rem; }
+.home-final-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; }
+.home-final-actions .future-btn { display: inline-block; }
+@media (max-width: 900px) {
+  .home-discover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .home-pathways, .home-how, .home-discover, .home-licensing, .home-help { padding: 56px 18px; }
+  .home-path-grid, .home-how-grid, .home-license-grid, .home-help-links { grid-template-columns: 1fr; }
+}
