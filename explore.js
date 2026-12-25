@@ -458,7 +458,7 @@
     if (searchInput && initialQuery) searchInput.value = initialQuery.trim();
 
     wireControls();
-    if (resultsCount) resultsCount.textContent = 'Loading beats…';
+    if (resultsCount) resultsCount.textContent = 'Checking published beats…';
 
     if (window.LytuneAuth) {
       window.LytuneAuth.whenReady().then(loadBeats);
