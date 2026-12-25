@@ -182,7 +182,7 @@ import { getPublishedBeats, followCreator, unfollowCreator } from "./firestore.j
     const count = document.getElementById("resultsCount");
     const mode = document.getElementById("modeIndicator");
 
-    if (count) count.textContent = "Loading creators…";
+    if (count) count.textContent = "";
     if (mode) mode.textContent = "Connecting to Firebase";
 
     try {
