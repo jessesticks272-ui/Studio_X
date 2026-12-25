@@ -2052,3 +2052,63 @@ input:focus-visible,
 .mobile-nav-links { display:flex; flex-direction:column; gap:8px; }
 .mobile-nav-links .mobile-auth-link { width:100%; box-sizing:border-box; text-align:left; border:1px solid var(--border-color); border-radius:12px; padding:12px 14px; color:var(--text-primary); background:transparent; font:inherit; cursor:pointer; text-decoration:none; }
 .mobile-nav-links .mobile-auth-link:hover { background:rgba(255,255,255,.06); }
+
+
+/* ============================================================
+   LYTUNE GLOBAL BACKGROUND FOUNDATION
+   Keep atmospheric effects behind page content, keep both
+   colour themes coherent, and respect reduced-motion settings.
+   ============================================================ */
+body {
+  isolation: isolate;
+}
+
+body::before {
+  z-index: -3;
+}
+
+body::after {
+  z-index: -2;
+}
+
+.noise,
+.bg-blur {
+  z-index: -1;
+}
+
+.blur1 {
+  top: -140px;
+  left: -140px;
+}
+
+.blur2 {
+  bottom: -100px;
+  right: -100px;
+}
+
+@media (max-width: 768px) {
+  .bg-blur {
+    filter: blur(90px);
+  }
+
+  .blur1 {
+    width: 260px;
+    height: 260px;
+    top: -110px;
+    left: -110px;
+  }
+
+  .blur2 {
+    width: 240px;
+    height: 240px;
+    bottom: -80px;
+    right: -80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none !important;
+    background-position: 50% 50%;
+  }
+}
