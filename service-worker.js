@@ -1,5 +1,5 @@
 const CACHE_NAME = "lytune-shell-v1";
-const APP_SHELL = ["/", "/index.html", "/assets/images/logo.svg"];
+const APP_SHELL = ["/", "/index.html", "/offline.html", "/assets/images/logo.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => {
           return (await caches.match(request)) ||
-                 (await caches.match("/index.html"));
+                 (await caches.match("/offline.html"));
         })
     );
     return;
