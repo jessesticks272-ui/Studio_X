@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080a12">
+  <title>You're offline | LyTune Studio X</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#080a12;color:#f7f8fc;font-family:Arial,sans-serif;text-align:center}
+    main{max-width:420px}
+    img{width:76px;height:76px;margin-bottom:18px}
+    h1{font-size:clamp(2rem,8vw,3rem);margin:0 0 12px}
+    p{color:#a9afc1;line-height:1.65}
+    button{margin-top:16px;border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(100deg,#19d7ff,#007bff,#9b2eff);color:white;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/images/logo.svg" alt="LyTune Studio X">
+    <h1>You're offline</h1>
+    <p>Your connection took a little break. Reconnect to the internet and try again. Pages you've already visited may still be available.</p>
+    <button onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>
