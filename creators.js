@@ -141,7 +141,7 @@ import { getPublishedBeats, followCreator, unfollowCreator } from "./firestore.j
             : "Producer profiles will appear here as soon as creators publish their profile on LyTune Studio X."}</p>
           ${creators.length ? "" : `
             <div class="creators-empty-actions">
-              <a href="signup.html" class="main-btn">Apply as a Producer</a>
+              <a href="auth.html?mode=signup" class="main-btn">Create a producer account</a>
             </div>`}
         </div>`;
       return;
