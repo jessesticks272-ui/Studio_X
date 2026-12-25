@@ -2161,3 +2161,6 @@ body::after {
   .home-pathways, .home-how, .home-discover, .home-licensing, .home-help { padding: 56px 18px; }
   .home-path-grid, .home-how-grid, .home-license-grid, .home-help-links { grid-template-columns: 1fr; }
 }
+
+/* Small status label for features that are not live yet. */
+.coming-soon-label{display:inline-flex;align-items:center;margin-left:.45rem;padding:.22rem .55rem;border:1px solid rgba(25,215,255,.35);border-radius:999px;color:var(--accent-1);font-size:.62em;font-weight:700;letter-spacing:.06em;vertical-align:middle;white-space:nowrap}
