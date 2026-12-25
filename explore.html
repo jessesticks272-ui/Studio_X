@@ -71,7 +71,7 @@
       <a href="message.html">Messages</a>
     </nav>
     <div class="nav-actions">
-      <a href="signup.html" class="main-btn">Get Started</a>
+      <a href="auth.html" class="main-btn">Get Started</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
         <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
@@ -86,7 +86,7 @@
 
   <section class="explore-hero">
     <h1>Explore Beats</h1>
-    <p>Browse by genre, price, and license type. New producers are joining right now — check back often, or apply to be one of the first.</p>
+    <p>Browse the catalog by genre, price, and license type. The marketplace is still being populated, so published beats may be limited.</p>
   </section>
 
   <!-- ============================================================ -->
@@ -97,14 +97,14 @@
     <div class="audience-card">
       <div class="founder-icon">🛒</div>
       <h2>Ready to Buy a Beat?</h2>
-      <p>Preview and filter freely — no account needed until you're ready to check out. Every purchase includes an instant license delivery.</p>
+      <p>When beats are published, you can review their details and available previews. Purchasing and license delivery are not available yet.</p>
       <a href="#beatGrid" class="main-btn">Start Browsing</a>
     </div>
     <div class="audience-card">
       <div class="founder-icon">🎹</div>
       <h2>Want to Sell Your Beats Here?</h2>
-      <p>This is the page artists will filter through to find you. Founding producers get listed with almost zero competition right now.</p>
-      <a href="signup.html" class="main-btn">Apply as a Producer</a>
+      <p>Create an account to prepare your creator profile. Public producer listings will appear here when creators publish their profiles.</p>
+      <a href="auth.html?mode=signup" class="main-btn">Apply as a Producer</a>
     </div>
   </section>
 
@@ -119,17 +119,17 @@
       <div class="license-explainer-card">
         <div class="genre-spotlight-icon">📄</div>
         <h3>Lease</h3>
-        <p>MP3 + WAV, capped streams, producer keeps most of the royalties. The affordable way to try a beat out.</p>
+        <p>A non-exclusive license. Included files, permitted use, stream limits, and any royalty terms must be stated in the individual listing.</p>
       </div>
       <div class="license-explainer-card">
         <div class="genre-spotlight-icon">💽</div>
         <h3>Premium Lease</h3>
-        <p>Adds stems and a much higher stream cap, with no tags on the audio — for artists ready to release properly.</p>
+        <p>A non-exclusive option that may include extra files or broader usage. Check the written terms for the exact files and permissions.</p>
       </div>
       <div class="license-explainer-card">
         <div class="genre-spotlight-icon">👑</div>
         <h3>Exclusive Rights</h3>
-        <p>Full ownership transfer, unlimited streams, no ongoing royalties. The beat is pulled from the marketplace once sold.</p>
+        <p>Exclusive rights depend on the written agreement. Confirm exactly what transfers, what remains with the producer, and whether earlier licenses remain valid.</p>
       </div>
     </div>
   </section>
@@ -137,11 +137,11 @@
   <div class="type-beat-row">
     <span class="type-beat-label">🔥 Trending searches:</span>
     <div class="type-beat-chips">
-      <button class="type-beat-chip" type="button" data-query="Wizkid type beat">Wizkid Type Beat</button>
-      <button class="type-beat-chip" type="button" data-query="Burna Boy type beat">Burna Boy Type Beat</button>
-      <button class="type-beat-chip" type="button" data-query="Asake type beat">Asake Type Beat</button>
-      <button class="type-beat-chip" type="button" data-query="Rema type beat">Rema Type Beat</button>
-      <button class="type-beat-chip" type="button" data-query="Kabza De Small type beat">Kabza De Small Type Beat</button>
+      <button class="type-beat-chip" type="button" data-query="Wizkid type beat">Afrobeat Type Beat</button>
+      <button class="type-beat-chip" type="button" data-query="Burna Boy type beat">Amapiano Log Drum</button>
+      <button class="type-beat-chip" type="button" data-query="Asake type beat">Afro-Trap Bounce</button>
+      <button class="type-beat-chip" type="button" data-query="Rema type beat">Naija Drill</button>
+      <button class="type-beat-chip" type="button" data-query="Kabza De Small type beat">Chill R&B</button>
     </div>
   </div>
 
@@ -262,7 +262,7 @@
       </div>
 
       <div class="explore-results-bar">
-        <span id="resultsCount">Loading beats…</span>
+        <span id="resultsCount">Checking published beats…</span>
         <span id="modeIndicator"></span>
       </div>
 
@@ -272,14 +272,14 @@
                otherwise the honest empty state below. -->
           <div class="explore-empty">
             <div class="founder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"></path><path d="M4 13h2v5H4zM18 13h2v5h-2z"></path><path d="M6 18c1.2 1.6 3 2.5 5 2.5h1"></path></svg></div>
-            <h2>No beats yet — you could be the first</h2>
+            <h2>No published beats yet</h2>
             <p>
               We're onboarding our very first producers right now. Nothing's
               uploaded yet, which means whatever you add gets maximum visibility
               from day one.
             </p>
             <div class="explore-empty-actions">
-              <a href="signup.html" class="main-btn">Apply as a Producer</a>
+              <a href="auth.html?mode=signup" class="main-btn">Apply as a Producer</a>
               <a href="index.html#why-lytune" class="ghost-btn">Why Join Now</a>
             </div>
           </div>
@@ -318,7 +318,7 @@
     <div class="faq-list">
       <details class="faq-item">
         <summary>Do I need an account to browse or preview beats?</summary>
-        <p>No — filtering, searching, and previewing are all free with no account. You'll only be asked to sign up at checkout.</p>
+        <p>Browsing is open. Preview audio will be available on individual listings when producers upload it. Checkout is not enabled yet.</p>
       </details>
       <details class="faq-item">
         <summary>What's the difference between the license types?</summary>
@@ -326,7 +326,7 @@
       </details>
       <details class="faq-item">
         <summary>Can I get a refund after buying a license?</summary>
-        <p>Digital license policies vary by producer and will be shown at checkout before you pay — nothing is charged without you seeing the terms first.</p>
+        <p>Refund requests are handled under the <a href="refunds.html">LyTune Refund Policy</a>. Review that policy and the individual license terms before any purchase.</p>
       </details>
       <details class="faq-item">
         <summary>Why is the grid empty right now?</summary>
@@ -334,7 +334,7 @@
       </details>
       <details class="faq-item">
         <summary>I'm a producer — how do I get my beats listed here?</summary>
-        <p><a href="signup.html">Apply as a founding producer</a>. Early producers get listed with far less competition than producers who join after launch.</p>
+        <p><a href="auth.html?mode=signup">Create a producer account</a> to get started. Your public profile will appear after it has been set up and published.</p>
       </details>
     </div>
   </section>
@@ -365,43 +365,30 @@
         </div>
         <div class="footer-col">
           <h4>Producers</h4>
-          <a href="signup.html">Start Selling</a>
+          <a href="auth.html?mode=signup">Start Selling</a>
           <a href="ai-search.html">AI Search</a>
         </div>
         <div class="footer-col">
           <h4>Account</h4>
           <a href="login.html">Log In</a>
-          <a href="signup.html">Sign Up</a>
+          <a href="auth.html?mode=signup">Sign Up</a>
           <a href="message.html">Messages</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
+          <a href="feedback.html">Feedback</a>
+          <a href="licensing.html">Licensing</a>
+          <a href="refunds.html">Refund Policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <p>© 2026 LyTune Studio X. All rights reserved.</p>
-      <div class="footer-social">
-        <a aria-disabled="true" tabindex="-1" title="Official social profile coming soon" aria-label="LyTune on Instagram">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
-            <circle cx="12" cy="12" r="4.2"></circle>
-            <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>
-          </svg>
-        </a>
-        <a aria-disabled="true" tabindex="-1" title="Official social profile coming soon" aria-label="LyTune on X">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M18.146 2H21.5l-7.31 8.35L22.8 22h-6.77l-5.3-6.93L4.63 22H1.27l7.82-8.94L1 2h6.94l4.79 6.34L18.146 2Zm-1.19 18h1.86L7.13 3.9H5.13l11.826 16.1Z"></path>
-          </svg>
-        </a>
-        <a aria-disabled="true" tabindex="-1" title="Official social profile coming soon" aria-label="LyTune on TikTok">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M16.6 2h-3.2v13.3a2.9 2.9 0 1 1-2.05-2.77V9.2a6 6 0 1 0 5.25 5.95V8.63a7.6 7.6 0 0 0 4.4 1.4V6.83a4.3 4.3 0 0 1-4.4-4.3V2Z"></path>
-          </svg>
-        </a>
-      </div>
+
     </div>
   </footer>
 
