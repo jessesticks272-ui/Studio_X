@@ -18,6 +18,13 @@
   <meta name="twitter:image" content="https://lytune-studio-x.vercel.app/assets/images/logo.svg" />
   <title>LyTune Studio X | Buy, Sell &amp; Discover Beats</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#080a12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LyTune Studio X">
+  <link rel="apple-touch-icon" href="/assets/images/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -925,6 +932,16 @@ document.addEventListener('DOMContentLoaded', function() {
   initTicker();
   initCalculator();
 });
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+        console.error("LyTune offline support could not start:", error);
+      });
+    });
+  }
 </script>
 </body>
 </html>
