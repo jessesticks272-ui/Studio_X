@@ -24,7 +24,7 @@ The site is a static multi-page web app using HTML, CSS, and browser ES modules.
 
 Studio accepts preview clips only, with a maximum duration of 90 seconds and a maximum size of 15 MB. Uploaded previews are publicly playable. Producers must upload only audio they own or have permission to share. Do not upload full masters or confidential audio.
 
-Full-track protection, secure payment processing, license acceptance, and post-payment delivery are not implemented. The beat detail page shows listed prices but disables purchases until that workflow is built and tested.
+Full-track protection, secure payment processing, license acceptance, and post-payment delivery are not implemented. The beat detail page shows listed prices but disables purchases until that workflow is built and tested. AI Search, stem-separation and signed Blob upload endpoints are disabled until they have verified access controls, real catalog integration and usage limits. The legacy `POST /api/beats` writer is also disabled because Studio publishes through Firestore.
 
 ## Launch checks
 
