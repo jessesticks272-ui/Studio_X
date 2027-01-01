@@ -76,7 +76,7 @@
         (licenseLabel ? '<div class="beat-card-tags"><span class="beat-tag">' + escapeHtml(licenseLabel) + '</span></div>' : '') +
         '<div class="beat-card-footer">' +
           '<span class="beat-card-price">$' + Number(beat.price || 0).toFixed(2) + '</span>' +
-          '<a href="checkout.html?beat=' + encodeURIComponent(beat.id || '') + '" class="beat-buy-btn">Buy</a>' +
+          '<a href="beat.html?id=' + encodeURIComponent(beat.id || '') + '" class="beat-buy-btn">View details</a>' +
         '</div>' +
       '</div>';
     return card;
