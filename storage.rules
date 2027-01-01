@@ -4,7 +4,7 @@ service firebase.storage {
   match /b/{bucket}/o {
     // Publicly playable preview clips only. Full masters must never be
     // uploaded to this public preview path.
-    match /beats/{userId}/{fileName} {
+    match /previews/{userId}/{fileName} {
       allow read: if true;
 
       allow create, update: if request.auth != null
