@@ -30,6 +30,23 @@ onAuthStateChanged(auth, async user => {
 
 let selectedFile = null;
 renderCatalog();
+function getAudioDuration(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);
+    const audio=new Audio();
+    const clean=()=>URL.revokeObjectURL(url);
+    audio.preload="metadata";
+    audio.onloadedmetadata=()=>{
+      const duration=audio.duration;
+      clean();
+      if(Number.isFinite(duration)&&duration>0) resolve(duration);
+      else reject(new Error("Could not read the preview duration."));
+    };
+    audio.onerror=()=>{clean();reject(new Error("This audio file could not be read by the browser."));};
+    audio.src=url;
+  });
+}
+
 function setSelectedFile(file){
   selectedFile = file || null;
   $("fileInfo").textContent = selectedFile ? "✓ " + selectedFile.name : "";
@@ -45,8 +62,20 @@ drop.addEventListener("drop",e=>{e.preventDefault();setSelectedFile(e.dataTransf
 document.querySelectorAll(".tag").forEach(tag=>tag.addEventListener("click",()=>tag.classList.toggle("active")));
 
 $("saveBeat").addEventListener("click", async () => {
-  if(!selectedFile && !$("beatAudioUrl").value.trim()){ $("uploadStatus").textContent="Choose an audio file or enter a hosted audio/preview URL."; return; }
+  if(!selectedFile){ $("uploadStatus").textContent="Choose a short audio preview file first."; return; }
   if(!currentUser){ $("uploadStatus").textContent="Please sign in before uploading."; return; }
+  if(selectedFile.size>15*1024*1024){ $("uploadStatus").textContent="Preview files must be 15 MB or smaller."; return; }
+  if(selectedFile.type && !selectedFile.type.startsWith("audio/")){ $("uploadStatus").textContent="Please choose an audio file."; return; }
+  const priceValue=Number($("beatPrice").value);
+  if(!Number.isFinite(priceValue)||priceValue<=0){ $("uploadStatus").textContent="Enter a beat listing price greater than zero."; return; }
+  let previewDuration;
+  try{
+    previewDuration=await getAudioDuration(selectedFile);
+  }catch(error){
+    $("uploadStatus").textContent=error.message||"Could not read this preview file.";
+    return;
+  }
+  if(previewDuration>90){ $("uploadStatus").textContent="Preview clips must be 90 seconds or shorter. Upload a short excerpt, not the full track."; return; }
 
   const name=$("beatName").value.trim()||(selectedFile ? selectedFile.name.replace(/\.[^.]+$/,"") : "Untitled Beat");
   const genre=$("beatGenre").value;
@@ -56,8 +85,6 @@ $("saveBeat").addEventListener("click", async () => {
   const price=$("beatPrice").value ? Number($("beatPrice").value) : 0;
   const licenseType=$("beatLicense").value || "lease";
   const coverUrl=$("beatCoverUrl").value.trim();
-  const audioUrl=$("beatAudioUrl").value.trim();
-  if(audioUrl && !/^https?:\/\//i.test(audioUrl)){ $("uploadStatus").textContent="Audio URL must start with http:// or https://."; return; }
   const description=$("beatDescription").value.trim();
   const tags=Array.from(document.querySelectorAll(".tag.active")).map(tag=>tag.textContent.trim());
   const status=$("uploadStatus");
@@ -65,24 +92,18 @@ $("saveBeat").addEventListener("click", async () => {
 
   try{
     button.disabled=true;
-    let downloadURL=audioUrl;
+    let downloadURL="";
     let storagePath="";
     let fileName=selectedFile?.name || "";
     let contentType=selectedFile?.type || "audio/mpeg";
 
     if(selectedFile){
-      status.textContent="Uploading to Firebase Storage…";
+      status.textContent="Uploading your public preview…";
       const safeName=selectedFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
       const storageRef=ref("beats/"+currentUser.uid+"/"+Date.now()+"_"+safeName);
       await uploadBytes(storageRef, selectedFile, {contentType});
       downloadURL=await getDownloadURL(storageRef);
       storagePath=storageRef.fullPath;
-    } else {
-      status.textContent="Saving your catalog release…";
-    }
-
-    if(!downloadURL){
-      throw new Error("A hosted audio/preview URL is required when no file is selected.");
     }
 
     const beatId=await addBeat(currentUser.uid,{
@@ -93,7 +114,6 @@ $("saveBeat").addEventListener("click", async () => {
       description, coverUrl,
       status:"published",
       previewUrl:downloadURL,
-      audioUrl:downloadURL,
       fileName,
       storagePath,
       contentType
