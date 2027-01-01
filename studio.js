@@ -26,6 +26,13 @@ onAuthStateChanged(auth, async user => {
     return;
   }
 
+  if(!user.emailVerified){
+    $("connection").textContent = "Email verification required";
+    $("accountText").textContent = "Verify your email before publishing";
+    $("uploadStatus").textContent = "Open the verification email sent during sign-up, verify your address, then sign in again.";
+    return;
+  }
+
   try{
     const profile = await getUserProfile(user.uid);
     if(profile?.role !== "producer"){
