@@ -1,7 +1,7 @@
 import { auth } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 import { ref, uploadBytes, getDownloadURL } from "./firebase-storage.js";
-import { addBeat, getUserBeats } from "./firestore.js";
+import { addBeat, getUserBeats, getUserProfile } from "./firestore.js";
 
 const $ = (id) => document.getElementById(id);
 const panels = { upload:$("uploadPanel"), ai:$("aiPanel"), catalog:$("catalogPanel") };
@@ -17,14 +17,35 @@ quicks.forEach(btn => btn.addEventListener("click", () => {
 
 let currentUser = null;
 onAuthStateChanged(auth, async user => {
-  currentUser = user || null;
-  if(user){
+  currentUser = null;
+  $("saveBeat").disabled = true;
+  if(!user){
+    $("connection").textContent = "Not signed in";
+    $("accountText").textContent = "Producer account required";
+    $("uploadStatus").textContent = "Sign in with a producer account to publish a preview.";
+    return;
+  }
+
+  try{
+    const profile = await getUserProfile(user.uid);
+    if(profile?.role !== "producer"){
+      $("connection").textContent = "Producer account required";
+      $("accountText").textContent = "This workspace is for producers";
+      $("uploadStatus").textContent = "Your account is not registered as a producer. Producer accounts can upload public previews.";
+      return;
+    }
+
+    currentUser = user;
     $("userBadge").textContent = (user.displayName || user.email || "X").trim().charAt(0).toUpperCase();
     $("accountText").textContent = user.email || "Signed in";
     $("connection").textContent = "Firebase connected";
+    $("saveBeat").disabled = false;
     await renderCatalog();
-  } else {
-    $("connection").textContent = "Not signed in";
+  }catch(error){
+    console.error("Could not verify Studio access:", error);
+    $("connection").textContent = "Profile unavailable";
+    $("accountText").textContent = "Could not verify producer access";
+    $("uploadStatus").textContent = "We could not verify your producer account. Refresh the page or sign in again.";
   }
 });
 
