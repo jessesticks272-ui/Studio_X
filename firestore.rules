@@ -38,6 +38,22 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(userId)).data.role == "producer";
     }
 
+    // Public directory identity is limited to display name, role and photo.
+    // Private email and account fields remain in the users collection.
+    match /publicProfiles/{userId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.role in ["artist", "producer"]
+        && request.resource.data.photoURL is string
+        && request.resource.data.photoURL.size() <= 2048
+        && request.resource.data.keys().hasOnly(["uid", "name", "role", "photoURL", "updatedAt"]);
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
     // Published beats are public. Drafts stay private to their producer
     // and the site owner; query code must filter by status/owner accordingly.
     match /beats/{beatId} {
