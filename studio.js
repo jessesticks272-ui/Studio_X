@@ -119,11 +119,11 @@ $("saveBeat").addEventListener("click", async () => {
       contentType
     });
 
-    status.textContent="✓ Beat uploaded, published and saved to your Studio X catalog.";
+    status.textContent="✓ Preview uploaded and beat published to your Studio X catalog.";
     await renderCatalog();
   }catch(error){
     console.error("Beat upload failed:",error);
-    status.textContent="Upload failed. Check Firebase Storage setup and try again.";
+    status.textContent=error.message||"Upload failed. Check Firebase Storage setup and try again.";
   }finally{
     button.disabled=false;
   }
