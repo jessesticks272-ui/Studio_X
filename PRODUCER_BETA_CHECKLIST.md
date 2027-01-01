@@ -5,7 +5,7 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 ## Current beta scope
 - Producers can create an account and choose a producer role.
 - Producer dashboard links to the Studio workspace.
-- The Studio upload code writes beat metadata to Firestore and can upload audio to Firebase Storage.
+- Studio accepts public preview clips only (maximum 90 seconds and 15 MB), and stores beat metadata in Firestore.
 - Explore is wired to subscribe to published beats in Firestore.
 - A feedback form now stores signed-in user feedback in Firestore.
 - Checkout is not connected to a payment provider. Do not promise completed purchases, payouts, or automatic license delivery.
@@ -14,14 +14,15 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 1. Open the Firebase project `lytune-studio-x`.
 2. In Firestore Database → Rules, review and publish the rules in `firestore.rules` from the repository.
 3. Confirm Firebase Authentication has Email/Password enabled. If using Google sign-in, enable Google and add the production domain under Authorized domains.
-4. In Storage, verify the bucket is active and review its security rules before allowing producer uploads.
-5. Do not assume a GitHub commit publishes Firebase rules. Firestore and Storage rules must be deployed in Firebase Console or through a configured Firebase CLI workflow.
+4. Confirm Firebase Storage is active and the bucket matches `firebase-config.js`.
+5. Deploy both `firestore.rules` and `storage.rules` using the Firebase CLI (`firebase deploy --only firestore:rules,storage`) or paste and publish the reviewed rules in Firebase Console.
+6. Do not assume a GitHub commit publishes Firebase rules. Verify the published rules in the Firebase Console after deployment.
 
 ## Smoke test
 - [ ] Open the production site in a private/incognito browser window.
 - [ ] Create a new test account as a producer.
 - [ ] Confirm the account lands on the producer dashboard.
-- [ ] Open Studio and upload a test audio file that is safe to share publicly.
+- [ ] Open Studio and upload a test preview clip that is 90 seconds or shorter, 15 MB or smaller, and safe to share publicly.
 - [ ] Confirm the success message appears and the beat is in the producer catalog.
 - [ ] Open Explore in another tab and confirm the published beat appears without manually reloading.
 - [ ] Open the beat page and test the audio preview.
@@ -32,10 +33,10 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 - [ ] Test checkout and confirm it clearly states that payment is not live and makes no charge.
 
 ## Release blockers / cautions
-- **Audio protection:** the current upload path uses the same downloaded audio URL for preview and full audio. Treat uploaded audio as publicly accessible. Do not upload unreleased masters until preview delivery and protected master delivery are separated.
+- **Audio protection:** the current Studio flow accepts public preview clips only. Storage rules allow public reads of preview files and restrict writes to the signed-in producer folder. Do not upload full masters or confidential audio. Protected master delivery is not implemented.
 - **Payments:** checkout is a non-payment placeholder. A secure payment integration, server-side verification, license acceptance, and post-payment delivery are still needed.
 - **Rules deployment:** the repository rules need to be published to Firebase. Verify them with two test accounts after publishing.
-- **Storage security:** review file-size/type limits and per-user ownership rules before opening uploads broadly.
+- **Storage security:** publish `storage.rules`, then test that a producer can upload only to their own folder, files over 15 MB are rejected, non-audio files are rejected, and another account cannot overwrite or delete their previews.
 - **Live verification:** code in GitHub does not prove the Vercel deployment is updated or that the deployed site can reach Firebase. Confirm the production URL and browser console during the smoke test.
 
 ## Feedback prompts for invited producers
