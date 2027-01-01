@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Publicly playable preview clips only. Full masters must never be
+    // uploaded to this public preview path.
+    match /beats/{userId}/{fileName} {
+      allow read: if true;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource != null
+        && request.resource.size <= 15 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*');
+
+      allow delete: if request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    // Deny all other storage paths until a separate secure workflow exists.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
