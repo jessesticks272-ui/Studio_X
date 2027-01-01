@@ -11,7 +11,8 @@ service firebase.storage {
         && request.auth.uid == userId
         && request.resource != null
         && request.resource.size <= 15 * 1024 * 1024
-        && request.resource.contentType.matches('audio/.*');
+        && request.resource.contentType.matches('audio/.*')
+        && firestore.get(/databases/(default)/documents/users/$(userId)).data.role == "producer";
 
       allow delete: if request.auth != null
         && request.auth.uid == userId;
