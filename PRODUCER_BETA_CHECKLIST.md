@@ -33,6 +33,7 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 - [ ] Test the same essential steps on a phone-sized screen.
 - [ ] Test messaging between two test accounts.
 - [ ] Test checkout and confirm it clearly states that payment is not live and makes no charge.
+- [ ] Confirm the legacy `POST /api/beats`, AI Search, stem-separation and Blob upload endpoints remain disabled until protected integrations are ready.
 
 ## Release blockers / cautions
 - **Audio protection:** the current Studio flow accepts public preview clips only under the separate `previews/` Storage path. Storage rules allow public reads of that preview path and deny all other paths, including older `beats/` uploads. Re-upload any old preview through the new Studio flow after rules are published. Do not upload full masters or confidential audio. Protected master delivery is not implemented.
