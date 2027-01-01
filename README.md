@@ -7,7 +7,7 @@ LyTune Studio X is a web platform for independent producers and artists. The pub
 - Public discovery: homepage, Explore, Trending, Market, and creator directory.
 - Accounts: email/password and Google authentication through Firebase Authentication.
 - Producer workspace: creator profile, Studio, beat metadata, and public preview upload.
-- Community: creator follows, messages, and feedback.
+- Community: creator follows, messages, and feedback. Public directory identity is stored separately from private account records.
 - Licensing: public license information and listed prices. Checkout is currently a non-payment placeholder; no purchases, payouts, or automatic license delivery are available.
 
 ## Development
