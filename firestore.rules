@@ -53,13 +53,18 @@ service cloud.firestore {
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 120
-        && request.resource.data.price is number
+        && (request.resource.data.price is int || request.resource.data.price is float)
         && request.resource.data.price > 0
         && request.resource.data.previewUrl is string
         && request.resource.data.previewUrl.size() > 0;
 
-      allow update, delete: if signedIn()
-        && (resource.data.ownerId == request.auth.uid || isOwner());
+      allow update: if isOwner() || (signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.auth.token.email_verified == true
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "producer");
+
+      allow delete: if isOwner() || (signedIn()
+        && resource.data.ownerId == request.auth.uid);
     }
 
     // Feedback is private to its submitter and the site owner.
