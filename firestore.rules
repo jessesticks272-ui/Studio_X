@@ -46,6 +46,7 @@ service cloud.firestore {
         || isOwner();
 
       allow create: if signedIn()
+        && request.auth.token.email_verified == true
         && request.resource.data.ownerId == request.auth.uid
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "producer"
         && request.resource.data.status == "published"
