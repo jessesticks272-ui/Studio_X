@@ -23,6 +23,7 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 - [ ] Open the production site in a private/incognito browser window.
 - [ ] Create a new test account as a producer.
 - [ ] Confirm the account lands on the producer dashboard.
+- [ ] Verify the account email before testing any public preview upload.
 - [ ] Open Studio and upload a test preview clip that is 90 seconds or shorter, 15 MB or smaller, and safe to share publicly.
 - [ ] Confirm the success message appears and the beat is in the producer catalog.
 - [ ] Open Explore in another tab and confirm the published beat appears without manually reloading.
