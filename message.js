@@ -41,16 +41,21 @@ function openThread(id,name){
 }
 async function buildThreads(){
   const all=await getUserConversationMessages(currentUser.uid), map=new Map();
-  all.forEach(m=>{const other=m.fromId===currentUser.uid?m.toId:m.fromId;if(other&&!map.has(other))map.set(other,m);});
+  all.forEach(m=>{
+    const outgoing=m.fromId===currentUser.uid;
+    const other=outgoing?m.toId:m.fromId;
+    const name=outgoing?m.toName:m.fromName;
+    if(other&&!map.has(other))map.set(other,{message:m,name});
+  });
   threads=await Promise.all([...map.entries()].map(async([id,last])=>{
     const p=await getCreatorProfile(id).catch(()=>null);const u=p||await getUserProfile(id).catch(()=>null);
-    return {id,name:u?.name||"LyTune User",preview:last.text||""};
+    return {id,name:last.name||u?.name||"LyTune User",preview:last.message.text||""};
   }));renderThreads();
 }
 async function sendCurrent(){
   const text=input.value.trim();if(!text||!activeThread||!currentUser)return;
   sendBtn.disabled=true;if(status)status.textContent="";
-  try{await sendMessage(currentUser.uid,activeThread.id,text);input.value="";}catch(e){console.error(e);if(status)status.textContent="Message could not be sent. Check your connection and Firestore rules.";}finally{sendBtn.disabled=false;}
+  try{await sendMessage(currentUser.uid,activeThread.id,text,currentUser.displayName||"LyTune User",activeThread.name);input.value="";}catch(e){console.error(e);if(status)status.textContent="Message could not be sent. Check your connection and Firestore rules.";}finally{sendBtn.disabled=false;}
 }
 async function init(){
   gate.classList.add("is-hidden");shell.classList.remove("is-hidden");
