@@ -16,7 +16,8 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 3. Confirm Firebase Authentication has Email/Password enabled. If using Google sign-in, enable Google and add the production domain under Authorized domains.
 4. Confirm Firebase Storage is active and the bucket matches `firebase-config.js`.
 5. Deploy both `firestore.rules` and `storage.rules` using the Firebase CLI (`firebase deploy --only firestore:rules,storage`) or paste and publish the reviewed rules in Firebase Console.
-6. Do not assume a GitHub commit publishes Firebase rules. Verify the published rules in the Firebase Console after deployment.
+6. When prompted, enable the Firebase Storage rules connection to Cloud Firestore so Storage can verify that the uploader has the `producer` role.
+7. Do not assume a GitHub commit publishes Firebase rules. Verify the published rules in the Firebase Console after deployment.
 
 ## Smoke test
 - [ ] Open the production site in a private/incognito browser window.
