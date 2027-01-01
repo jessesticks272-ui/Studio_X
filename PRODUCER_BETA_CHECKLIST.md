@@ -33,7 +33,7 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 - [ ] Test checkout and confirm it clearly states that payment is not live and makes no charge.
 
 ## Release blockers / cautions
-- **Audio protection:** the current Studio flow accepts public preview clips only. Storage rules allow public reads of preview files and restrict writes to the signed-in producer folder. Do not upload full masters or confidential audio. Protected master delivery is not implemented.
+- **Audio protection:** the current Studio flow accepts public preview clips only under the separate `previews/` Storage path. Storage rules allow public reads of that preview path and deny all other paths, including older `beats/` uploads. Re-upload any old preview through the new Studio flow after rules are published. Do not upload full masters or confidential audio. Protected master delivery is not implemented.
 - **Payments:** checkout is a non-payment placeholder. A secure payment integration, server-side verification, license acceptance, and post-payment delivery are still needed.
 - **Rules deployment:** the repository rules need to be published to Firebase. Verify them with two test accounts after publishing.
 - **Storage security:** publish `storage.rules`, then test that a producer can upload only to their own folder, files over 15 MB are rejected, non-audio files are rejected, and another account cannot overwrite or delete their previews.
