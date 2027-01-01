@@ -100,7 +100,7 @@ $("saveBeat").addEventListener("click", async () => {
     if(selectedFile){
       status.textContent="Uploading your public preview…";
       const safeName=selectedFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const storageRef=ref("beats/"+currentUser.uid+"/"+Date.now()+"_"+safeName);
+      const storageRef=ref("previews/"+currentUser.uid+"/"+Date.now()+"_"+safeName);
       await uploadBytes(storageRef, selectedFile, {contentType});
       downloadURL=await getDownloadURL(storageRef);
       storagePath=storageRef.fullPath;
