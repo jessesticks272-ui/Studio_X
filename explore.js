@@ -45,7 +45,6 @@
   let allBeats = [];   // published releases loaded from Firestore
   let catalogError = false;
   let stopPublishedBeatUpdates = null;
-  let cartCount = 0;
 
   const grid = document.getElementById('beatGrid');
   const resultsCount = document.getElementById('resultsCount');
@@ -62,8 +61,6 @@
   const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
   const gridViewBtn = document.getElementById('gridViewBtn');
   const listViewBtn = document.getElementById('listViewBtn');
-  const cartBtn = document.getElementById('cartBtn');
-  const cartCountEl = document.getElementById('cartCount');
   const typeBeatChips = document.querySelectorAll('.type-beat-chip');
 
   const miniPlayer = document.getElementById('miniPlayer');
@@ -116,14 +113,13 @@
           '<span class="beat-card-price">' + escapeHtml(beat.currency || 'USD') + ' ' + Number(beat.price || 0).toFixed(2) + '</span>' +
           '<div class="beat-card-actions">' +
             '<button class="beat-like-btn" type="button" aria-label="Like this beat">♡</button>' +
-            '<button class="beat-like-btn add-to-cart-btn" type="button" aria-label="Add to cart" title="Add to cart">🛒</button>' +
+            '<span class="purchase-status" title="Purchases are not available yet">Purchases soon</span>' +
             '<a href="beat.html?id=' + encodeURIComponent(beat.id || '') + '" class="beat-buy-btn">View</a>' +
           '</div>' +
         '</div>' +
       '</div>';
 
     card.querySelector('.beat-play-btn').addEventListener('click', () => openPlayer(beat, producerLabel));
-    card.querySelector('.add-to-cart-btn').addEventListener('click', () => addToCart(beat));
     card.querySelector('.beat-like-btn:not(.add-to-cart-btn)').addEventListener('click', (event) => toggleFavorite(beat, event.currentTarget));
 
     return card;
@@ -375,23 +371,6 @@
     }
   }
 
-  /* ---------- cart (demo counter — no real cart/checkout backend yet) ---------- */
-
-  function addToCart(beat) {
-    if (!requireAccount('add beats to your cart')) return;
-    cartCount += 1;
-    try {
-      const items = JSON.parse(localStorage.getItem("lytune-cart") || "[]");
-      items.push({ id: beat && beat.id, title: beat && beat.title, price: Number(beat && beat.price || 0), currency: beat && beat.currency || "USD", licenseType: beat && beat.licenseType || "lease" });
-      localStorage.setItem("lytune-cart", JSON.stringify(items));
-    } catch (err) {}
-    if (cartCountEl) cartCountEl.textContent = String(cartCount);
-    if (cartBtn) {
-      cartBtn.style.transform = 'scale(1.15)';
-      setTimeout(() => { cartBtn.style.transform = 'scale(1)'; }, 150);
-    }
-  }
-
   /* ---------- view toggle ---------- */
 
   function setView(view) {
@@ -441,14 +420,6 @@
         sidebarToggleBtn.setAttribute('aria-expanded', String(isOpen));
       });
     }
-
-    if (cartBtn) cartBtn.addEventListener('click', () => {
-      if (localStorage.getItem("lytune-cart")) {
-        if (requireAccount('check out')) location.href = "checkout.html";
-      }
-      cartBtn.style.transform = 'scale(0.92)';
-      setTimeout(() => { cartBtn.style.transform = 'scale(1)'; }, 120);
-    });
 
     if (playerCloseBtn) playerCloseBtn.addEventListener('click', closePlayer);
   }
