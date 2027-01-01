@@ -6,6 +6,7 @@ import {
   getRedirectResult,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  signOut,
   sendPasswordResetEmail,
   sendEmailVerification,
   updateProfile,
@@ -235,6 +236,9 @@ form.addEventListener("submit", async (event) => {
 
     if (mode === "signup") {
       await sendEmailVerification(credential.user);
+      await signOut(auth);
+      localStorage.removeItem("lytune-token");
+      localStorage.removeItem("lytune-user");
       setMode("login");
       setMessage(
         profileSaved
