@@ -31,7 +31,8 @@ Use this before inviting more producers or asking anyone to upload valuable musi
 - [ ] Submit the feedback form and confirm a success message.
 - [ ] Sign in as a different account and confirm the feedback record is not readable by that account.
 - [ ] Test the same essential steps on a phone-sized screen.
-- [ ] Test messaging between two test accounts.
+- [ ] Test messaging between two test accounts, including inbox names and message ordering.
+- [ ] Confirm public profile documents expose only display name, role and photo URL, never account email.
 - [ ] Test checkout and confirm it clearly states that payment is not live and makes no charge.
 - [ ] Confirm the legacy `POST /api/beats`, AI Search, stem-separation and Blob upload endpoints remain disabled until protected integrations are ready.
 
