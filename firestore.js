@@ -29,6 +29,17 @@ export async function saveUserProfile(user, role = "artist", extra = {}) {
   };
   if (!existing.exists()) profile.createdAt = serverTimestamp();
   await setDoc(ref, profile, { merge: true });
+  try {
+    await setDoc(doc(db, "publicProfiles", user.uid), {
+      uid: user.uid,
+      name: profile.name,
+      role,
+      photoURL: profile.photoURL || "",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  } catch (error) {
+    console.warn("Could not sync public profile:", error);
+  }
   return profile;
 }
 
@@ -69,11 +80,17 @@ export async function getUserBeats(uid) {
   return snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
 }
 
+export async function getPublicProfile(uid) {
+  if (!uid) return null;
+  const snapshot = await getDoc(doc(db, "publicProfiles", uid));
+  return snapshot.exists() ? snapshot.data() : null;
+}
+
 export async function getCreatorProfile(uid) {
   if (!uid) return null;
   const snapshot = await getDoc(doc(db, "creatorProfiles", uid));
   if (snapshot.exists()) return snapshot.data();
-  return getUserProfile(uid);
+  return getPublicProfile(uid);
 }
 
 export async function getPublishedBeatsByOwner(uid) {
@@ -143,14 +160,12 @@ function messageTime(value) {
   return value?.toMillis?.() || (value ? new Date(value).getTime() : 0);
 }
 
-export async function sendMessage(fromId, toId, text, fromName = "", toName = "") {
+export async function sendMessage(fromId, toId, text) {
   if (!fromId || !toId || !text?.trim()) throw new Error("Message details are required.");
   if (fromId === toId) throw new Error("You cannot message yourself.");
   const ref = await addDoc(collection(db, "messages"), {
     fromId,
     toId,
-    fromName: String(fromName || "").trim().slice(0, 120),
-    toName: String(toName || "").trim().slice(0, 120),
     participants: [fromId, toId],
     text: text.trim().slice(0, 2000),
     createdAt: serverTimestamp()
