@@ -163,7 +163,14 @@ $("aiGenerate").addEventListener("click",()=>{
   const prompt=$("aiPrompt").value.trim();
   const result=$("aiResult");
   if(!prompt){result.textContent="Describe your idea first, then Studio X can shape it.";result.classList.remove("hidden");return}
-  result.innerHTML="<b>Studio X production direction</b><br><br>Build around the core mood in your idea. Keep the groove clear, leave space for the vocal, and use a strong rhythmic identity. Suggested starting point: Afrobeat / Afro-fusion, 100–112 BPM, warm percussion, a memorable melodic motif and a clean low end.<br><br><b>Next move:</b> turn the strongest phrase in your idea into the main musical hook, then test it against 2–3 contrasting drum patterns.";
+  const idea=escapeHtml(prompt);
+  const lower=prompt.toLowerCase();
+  let direction="Afro-fusion",tempo="95–115 BPM",elements="warm percussion, a memorable melodic motif and a clean low end";
+  if(lower.includes("amapiano")){direction="Amapiano";tempo="110–118 BPM";elements="log-drum movement, spacious chords, crisp shakers and a patient groove";}
+  else if(lower.includes("trap")){direction="Trap";tempo="130–150 BPM";elements="focused 808 movement, controlled hi-hats, a strong central motif and space for vocals";}
+  else if(lower.includes("r&b")||lower.includes("rnb")){direction="R&B";tempo="70–100 BPM";elements="expressive chords, restrained drums, warm bass and room for vocal phrasing";}
+  else if(lower.includes("afrobeat")||lower.includes("afrobeats")){direction="Afrobeat";tempo="95–115 BPM";elements="syncopated percussion, bright guitar or keys, a memorable hook and a steady low end";}
+  result.innerHTML="<b>Production brief starter</b><br><br><b>Your idea:</b> "+idea+"<br><br><b>Suggested direction:</b> "+direction+"<br><b>Tempo range:</b> "+tempo+"<br><b>Elements to explore:</b> "+elements+"<br><br><b>Next move:</b> sketch two contrasting drum patterns, choose the one that supports your idea, then build a short hook around it. This is a guided template, not AI-generated advice.";
   result.classList.remove("hidden");
 });
 
