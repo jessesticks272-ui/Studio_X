@@ -46,7 +46,16 @@ service cloud.firestore {
         || isOwner();
 
       allow create: if signedIn()
-        && request.resource.data.ownerId == request.auth.uid;
+        && request.resource.data.ownerId == request.auth.uid
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "producer"
+        && request.resource.data.status == "published"
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.previewUrl is string
+        && request.resource.data.previewUrl.size() > 0;
 
       allow update, delete: if signedIn()
         && (resource.data.ownerId == request.auth.uid || isOwner());
