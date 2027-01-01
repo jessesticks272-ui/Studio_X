@@ -139,28 +139,41 @@ export async function getBeat(beatId) {
 }
 
 
-export async function sendMessage(fromId, toId, text) {
+function messageTime(value) {
+  return value?.toMillis?.() || (value ? new Date(value).getTime() : 0);
+}
+
+export async function sendMessage(fromId, toId, text, fromName = "", toName = "") {
   if (!fromId || !toId || !text?.trim()) throw new Error("Message details are required.");
   if (fromId === toId) throw new Error("You cannot message yourself.");
   const ref = await addDoc(collection(db, "messages"), {
-    fromId, toId, participants: [fromId, toId], text: text.trim(), createdAt: serverTimestamp()
+    fromId,
+    toId,
+    fromName: String(fromName || "").trim().slice(0, 120),
+    toName: String(toName || "").trim().slice(0, 120),
+    participants: [fromId, toId],
+    text: text.trim().slice(0, 2000),
+    createdAt: serverTimestamp()
   });
   return ref.id;
 }
 
 export function subscribeToConversation(userA, userB, callback) {
-  const q = query(collection(db, "messages"), where("participants", "array-contains", userA), orderBy("createdAt", "asc"));
+  const q = query(collection(db, "messages"), where("participants", "array-contains", userA));
   return onSnapshot(q, snapshot => {
     const messages = snapshot.docs.map(item => ({ id:item.id, ...item.data() }))
-      .filter(m => (m.fromId === userA && m.toId === userB) || (m.fromId === userB && m.toId === userA));
+      .filter(m => (m.fromId === userA && m.toId === userB) || (m.fromId === userB && m.toId === userA))
+      .sort((a, b) => messageTime(a.createdAt) - messageTime(b.createdAt));
     callback(messages);
   }, error => callback([], error));
 }
 
 export async function getUserConversationMessages(uid) {
-  const q = query(collection(db, "messages"), where("participants", "array-contains", uid), orderBy("createdAt", "desc"));
+  const q = query(collection(db, "messages"), where("participants", "array-contains", uid));
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(item => ({ id:item.id, ...item.data() }));
+  return snapshot.docs
+    .map(item => ({ id:item.id, ...item.data() }))
+    .sort((a, b) => messageTime(b.createdAt) - messageTime(a.createdAt));
 }
 
 
